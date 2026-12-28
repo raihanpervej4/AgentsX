@@ -1,0 +1,29 @@
+services:
+  raihan-backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: raihan-ai-backend
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    env_file:
+      - ../backend/.env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8787
+      - EXECUTION_MODE=docker-isolated
+      - ANDROID_HOME=/opt/android-sdk
+    volumes:
+      - raihan_workspaces:/app/data/workspaces
+      - raihan_artifacts:/app/data/artifacts
+    mem_limit: 4g
+    cpus: 2.0
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  raihan_workspaces:
+  raihan_artifacts:
